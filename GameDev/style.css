@@ -1,0 +1,1034 @@
+
+:root {
+    --bg: #0D111B;
+    --surface: #171F2D;
+    --surface-hover: #202B3B;
+    --border: #2B394B;
+    --text: #E8EDF5;
+    --text-muted: #8997AA;
+    --accent: #FB923C;
+    --accent-hover: #F97316;
+    --accent-glow: rgba(251, 146, 60, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+}
+
+.container {
+    width: min(100% - 40px, 1000px);
+    margin: 0 auto;
+    padding: 50px 0;
+}
+
+/* Header */
+
+.page-header {
+    margin-bottom: 45px;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+.page-header p {
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+/* Sections */
+
+.year-section,
+.engines-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* Year Stats */
+
+.year-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Progress */
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    background: var(--bg);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--accent);
+    border-radius: inherit;
+    box-shadow: 0 0 12px var(--accent-glow);
+    transition: width 0.4s ease;
+}
+
+/* Engines */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.section-header h2 {
+    margin-bottom: 0;
+}
+
+button {
+    background: var(--accent);
+    color: #17110B;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 35px 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .container {
+        width: min(100% - 24px, 1000px);
+        padding: 30px 0;
+    }
+
+    .year-section,
+    .engines-section {
+        padding: 18px;
+    }
+
+    .stat-value {
+        font-size: 1.6rem;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+
+/* Engine Dialog */
+
+#engine-dialog {
+    width: min(90%, 450px);
+    margin: auto;
+    padding: 25px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+#engine-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+#engine-dialog h2 {
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.dialog-actions button {
+    flex: 1;
+}
+
+#cancel-dialog-btn {
+    background: var(--surface-hover);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+#cancel-dialog-btn:hover {
+    background: var(--border);
+}
+
+
+/* Engine Cards */
+
+#engines-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.engine-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s ease;
+}
+
+.engine-card:hover {
+    border-color: var(--accent);
+}
+
+.engine-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.engine-card-header h3 {
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+}
+
+.engine-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.engine-actions button {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+}
+
+.edit-btn {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.edit-btn:hover {
+    background: var(--border);
+}
+
+.delete-btn {
+    background: transparent;
+    color: #F87171;
+    border: 1px solid #7F3030;
+}
+
+.delete-btn:hover {
+    background: #3B2025;
+}
+
+.engine-counts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.engine-counts div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.engine-counts strong {
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.engine-counts span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.engine-card-footer {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.engine-card-footer button {
+    flex: 1;
+}
+
+.engine-card-footer button:first-child {
+    background: var(--surface-hover);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.engine-card-footer button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+@media (max-width: 400px) {
+    .engine-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .engine-counts strong {
+        font-size: 1.25rem;
+    }
+}
+
+/* App Layout */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.sidebar-header {
+    padding: 0 12px 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar-header h1 {
+    font-size: 1.4rem;
+    color: var(--accent);
+}
+
+.sidebar-header p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 14px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    text-align: right;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.nav-btn span {
+    font-size: 1.2rem;
+}
+
+.nav-btn:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.nav-btn.active {
+    background: var(--accent-glow);
+    color: var(--accent);
+    border-color: rgba(251, 146, 60, 0.2);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 12px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* Main Content */
+
+.main-content {
+    margin-right: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    padding: 35px;
+}
+
+.page-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 190px;
+        min-width: 190px;
+        padding: 25px 12px;
+    }
+
+    .main-content {
+        margin-right: 190px;
+        width: calc(100% - 190px);
+        padding: 20px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 65px;
+        min-width: 65px;
+        padding: 20px 8px;
+    }
+
+    .sidebar-header {
+        padding: 0 0 20px;
+        text-align: center;
+    }
+
+    .sidebar-header h1 {
+        font-size: 0;
+    }
+
+    .sidebar-header h1::after {
+        content: "G";
+        font-size: 1.4rem;
+    }
+
+    .sidebar-header p,
+    .nav-btn:not(.active) {
+        font-size: 0;
+    }
+
+    .nav-btn {
+        justify-content: center;
+        padding: 12px 5px;
+        font-size: 0;
+    }
+
+    .nav-btn span {
+        font-size: 1.3rem;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-right: 65px;
+        width: calc(100% - 65px);
+        padding: 18px 12px;
+    }
+}
+/* Completed Engine */
+
+.engine-card.completed {
+    background: #142B27;
+    border-color: #287A60;
+}
+
+.engine-card.completed:hover {
+    border-color: #34A77F;
+}
+
+.engine-card.completed .engine-counts strong {
+    color: #4ADE80;
+}
+
+.engine-card.completed .progress-fill {
+    background: #34A77F;
+}
+
+
+/* Settings - Engine Library */
+
+.settings-section {
+    margin-top: 35px;
+}
+
+#library-engines-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.library-engine-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.library-engine-image {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 10px;
+    background: var(--bg);
+    object-fit: contain;
+    padding: 5px;
+}
+
+.library-engine-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.library-engine-info h3 {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.library-engine-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.library-engine-actions button {
+    padding: 5px 9px;
+    font-size: 0.75rem;
+}
+
+#engine-image-preview {
+    margin-top: 15px;
+}
+
+#engine-image-preview img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px;
+}
+
+#engine-image {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    #library-engines-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.year-engine-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.year-engine-image {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    object-fit: contain;
+    padding: 3px;
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.year-engine-header h3 {
+    margin: 0;
+}
+.year-engine-preview-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.year-engine-preview-item img,
+.year-engine-preview-image {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    object-fit: contain;
+    padding: 4px;
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+/* بطاقات محركات السنة */
+#engines-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.year-engine-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.year-engine-card.complete {
+    background: #153B32;
+    border-color: #287A5B;
+}
+
+.year-engine-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.year-engine-header h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.year-engine-count {
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.year-engine-count strong {
+    color: var(--text);
+}
+
+.year-engine-progress {
+    height: 8px;
+    background: var(--bg);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.year-engine-progress div {
+    height: 100%;
+    background: var(--accent);
+    border-radius: inherit;
+    transition: width 0.3s;
+}
+
+.year-engine-card.complete .year-engine-progress div {
+    background: #34D399;
+}
+
+.year-engine-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.year-engine-actions button {
+    flex: 1;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-hover);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.year-engine-actions button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.year-engine-actions button[data-action="edit"],
+.year-engine-actions button[data-action="delete"] {
+    flex: 0 0 38px;
+    font-size: 1.1rem;
+    padding: 7px;
+}
+
+.year-engine-actions button[data-action="delete"]:hover {
+    color: #F87171;
+    border-color: #F87171;
+}
+
+.year-engine-management {
+    display: flex;
+    gap: 5px;
+    margin-right: auto;
+}
+
+.year-engine-management button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-hover);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.year-engine-management button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.year-engine-management button:last-child:hover {
+    color: #F87171;
+    border-color: #F87171;
+}
+
+/* نوافذ إدارة محركات السنة */
+#year-engine-dialog,
+#edit-target-dialog {
+    width: min(420px, calc(100% - 30px));
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+#year-engine-dialog::backdrop,
+#edit-target-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(3px);
+}
+
+#year-engine-dialog h2,
+#edit-target-dialog h2 {
+    margin: 0 0 25px;
+    font-size: 1.25rem;
+}
+
+#year-engine-form,
+#edit-target-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#year-engine-dialog .form-group,
+#edit-target-dialog .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#year-engine-dialog label,
+#edit-target-dialog label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+#year-engine-dialog select,
+#year-engine-dialog input,
+#edit-target-dialog input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+#year-engine-dialog select:focus,
+#year-engine-dialog input:focus,
+#edit-target-dialog input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+#year-engine-dialog .dialog-actions,
+#edit-target-dialog .dialog-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+#year-engine-dialog .dialog-actions button,
+#edit-target-dialog .dialog-actions button {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-hover);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+#year-engine-dialog .dialog-actions button[type="submit"],
+#edit-target-dialog .dialog-actions button[type="submit"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #171F2D;
+    font-weight: 600;
+}
+
+#year-engine-dialog .dialog-actions button:hover,
+#edit-target-dialog .dialog-actions button:hover {
+    border-color: var(--accent);
+}
+
+#year-engine-dialog .dialog-actions button[type="submit"]:hover,
+#edit-target-dialog .dialog-actions button[type="submit"]:hover {
+    background: var(--accent-hover);
+}
+#year-engine-dialog,
+#edit-target-dialog {
+    margin: auto;
+    position: fixed;
+    inset: 0;
+}
+
+/* جدول السنوات */
+.years-table-container {
+    width: 100%;
+    margin-top: 25px;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.years-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.years-table th,
+.years-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.years-table th {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--surface-hover);
+}
+
+.years-table td {
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.years-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* حالات السنوات */
+.years-table tbody tr.year-archived {
+    opacity: 0.45;
+}
+
+.years-table tbody tr.year-active {
+    background: var(--accent-glow);
+    box-shadow: inset -3px 0 0 var(--accent);
+}
+
+.years-table tbody tr.year-planned {
+    background: rgba(137, 151, 170, 0.04);
+}
+
+/* زر إجراءات السنوات */
+.years-actions-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-hover);
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.years-actions-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* قائمة إجراءات السنوات */
+.year-actions-menu {
+    position: absolute;
+    z-index: 100;
+    min-width: 170px;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.year-actions-menu[hidden] {
+    display: none;
+}
+
+.year-actions-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    text-align: right;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.year-actions-menu button:hover {
+    background: var(--surface-hover);
+    color: var(--accent);
+}
+
+/* حقول محركات خطة السنة */
+.engine-plan-fields {
+    display: grid;
+    grid-template-columns: 1fr 110px;
+    gap: 10px;
+    align-items: center;
+}
+
+#edit-year-dialog {
+    width: min(480px, calc(100% - 32px));
+}
+
+#edit-year-dialog .form-group {
+    margin-bottom: 18px;
+}
+
+#edit-year-dialog input,
+#edit-year-dialog select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+    .engine-plan-fields {
+        grid-template-columns: 1fr 85px;
+    }
+}

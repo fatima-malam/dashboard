@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameDev365</title>
+    <link rel="stylesheet" href="/GameDev/style.css">
+</head>
+<body>
+
+
+    <div class="app-layout">
+
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h1>GameDev365</h1>
+                <p>Game Development Tracker</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-btn active" data-page="home">
+                    <span>▦</span>
+                    الرئيسية
+                </button>
+
+                <button class="nav-btn" data-page="years">
+                    <span>▦</span>
+                    السنوات
+                </button>
+
+                <button class="nav-btn" data-page="settings">
+                    <span>⚙</span>
+                    الإعدادات
+                </button>
+<a href="/index.html">
+    <span>⚙</span>
+   اللوحة
+</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>2027 — 365</span>
+            </div>
+
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+
+            <div class="page-content" id="home-page">
+
+                <header class="page-header">
+                    <h1>الرئيسية</h1>
+                    <p>رحلة تطوير الألعاب — 2027</p>
+                </header>
+
+                <section class="year-section">
+                    <h2>تقدم السنة</h2>
+
+                   <div class="year-stats">
+    <div class="stat-card">
+        <span class="stat-value" id="remaining-days">365</span>
+        <span class="stat-label">يومًا متبقيًا</span>
+    </div>
+</div>
+
+                    <div class="progress-info">
+                        <span>تقدم السنة</span>
+                        <span id="year-percentage">0%</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="year-progress"></div>
+                    </div>
+                </section>
+
+                <section class="engines-section">
+                    <div class="section-header">
+                        <h2>محركات الألعاب</h2>
+                        <button id="manage-engines-btn">
+                            إدارة المحركات
+                        </button>
+                    </div>
+
+                    <div id="engines-container">
+                        <p class="empty-message">
+                            لم تتم إضافة أي محركات بعد.
+                        </p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- صفحة السنوات -->
+            
+<div class="page-content" id="years-page" hidden>
+    <header class="page-header">
+        <h1>السنوات</h1>
+        <p>إدارة سنوات تطوير الألعاب وأهدافها</p>
+    </header>
+
+    <div class="years-table-container">
+        <table class="years-table">
+            <thead>
+                <tr>
+                    <th>السنة</th>
+                    <th>العمر</th>
+                    <th>المحرك الأول</th>
+                    <th>المحرك الثاني</th>
+                    <th>المحرك الثالث</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody id="years-table-body">
+                <!-- تُضاف السنوات هنا بواسطة JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+            <!-- صفحة الإعدادات -->
+           
+<div class="page-content" id="settings-page" hidden>
+
+    <header class="page-header">
+        <h1>الإعدادات</h1>
+        <p>إدارة مكتبة محركات الألعاب</p>
+    </header>
+
+    <section class="settings-section">
+
+        <div class="section-header">
+            <h2>مكتبة المحركات</h2>
+
+            <button id="add-engine-btn">
+                + إضافة محرك
+            </button>
+        </div>
+
+        <div id="library-engines-container">
+            <p class="empty-message">
+                لم تتم إضافة أي محركات إلى المكتبة بعد.
+            </p>
+        </div>
+
+    </section>
+<section class="settings-section">
+
+    <div class="section-header">
+        <h2>النسخ الاحتياطي</h2>
+    </div>
+
+    <p class="empty-message">
+        احتفظي بنسخة من بياناتك لاستعادتها عند الحاجة.
+    </p>
+
+    <div class="backup-actions">
+        <button id="export-data-btn">
+            تصدير البيانات
+        </button>
+
+        <button id="import-data-btn">
+            استيراد البيانات
+        </button>
+
+        <input
+            type="file"
+            id="import-data-file"
+            accept=".json,application/json"
+            hidden
+        >
+    </div>
+
+</section>
+</div>
+
+
+        </main>
+
+    </div>
+
+    <!-- نافذة المحركات الحالية -->
+   
+<dialog id="engine-dialog">
+
+    <form id="engine-form">
+
+        <h2 id="dialog-title">إضافة محرك</h2>
+
+        <input type="hidden" id="engine-id">
+
+        <div class="form-group">
+            <label for="engine-name">اسم المحرك</label>
+            <input
+                type="text"
+                id="engine-name"
+                placeholder="مثال: Godot"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="engine-image">صورة المحرك</label>
+            <input
+                type="file"
+                id="engine-image"
+                accept="image/png,image/jpeg,image/svg+xml"
+            >
+        </div>
+
+        <div id="engine-image-preview"></div>
+
+        <div class="dialog-actions">
+            <button type="submit">حفظ</button>
+
+            <button type="button" id="cancel-dialog-btn">
+                إلغاء
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- نافذة إضافة محرك إلى السنة الحالية -->
+<dialog id="year-engine-dialog">
+
+    <form id="year-engine-form">
+
+        <h2>إضافة محرك للسنة</h2>
+
+        <div class="form-group">
+            <label for="year-engine-select">اختاري المحرك</label>
+            <select id="year-engine-select" required>
+                <option value="">اختاري محركًا</option>
+            </select>
+        </div>
+
+        <div id="year-engine-preview"></div>
+
+        <div class="form-group">
+            <label for="year-engine-target">عدد الألعاب المستهدف</label>
+            <input
+                type="number"
+                id="year-engine-target"
+                min="1"
+                value="1"
+                required
+            >
+        </div>
+
+        <div class="dialog-actions">
+            <button type="submit">إضافة</button>
+
+            <button type="button" id="cancel-year-engine-btn">
+                إلغاء
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+<dialog id="edit-target-dialog">
+    <form id="edit-target-form">
+        <h2>تعديل الهدف</h2>
+
+        <div class="form-group">
+            <label for="edit-target-value">عدد الألعاب المستهدف</label>
+            <input
+                type="number"
+                id="edit-target-value"
+                min="1"
+                required
+            >
+        </div>
+
+        <div class="dialog-actions">
+            <button type="submit">حفظ</button>
+            <button type="button" id="cancel-edit-target">إلغاء</button>
+        </div>
+    </form>
+</dialog>
+
+<div id="year-actions-menu" class="year-actions-menu" hidden>
+    <button data-action="edit-year">تعديل الخطة</button>
+    <button data-action="activate-year">اعتماد السنة</button>
+    <button data-action="archive-year">إنهاء السنة وأرشفتها</button>
+</div>
+
+<!-- نافذة تعديل خطة السنة -->
+<dialog id="edit-year-dialog">
+    <form id="edit-year-form">
+        <h2>تعديل خطة السنة</h2>
+
+        <div class="form-group">
+            <label for="edit-year-age">العمر</label>
+            <input
+                type="number"
+                id="edit-year-age"
+                min="1"
+                placeholder="العمر (اختياري)"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>المحرك الأول</label>
+            <div class="engine-plan-fields">
+                <select id="edit-year-engine-1">
+                    <option value="">بدون محرك</option>
+                </select>
+                <input
+                    type="number"
+                    id="edit-year-target-1"
+                    min="1"
+                    placeholder="الهدف"
+                >
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>المحرك الثاني</label>
+            <div class="engine-plan-fields">
+                <select id="edit-year-engine-2">
+                    <option value="">بدون محرك</option>
+                </select>
+                <input
+                    type="number"
+                    id="edit-year-target-2"
+                    min="1"
+                    placeholder="الهدف"
+                >
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>المحرك الثالث</label>
+            <div class="engine-plan-fields">
+                <select id="edit-year-engine-3">
+                    <option value="">بدون محرك</option>
+                </select>
+                <input
+                    type="number"
+                    id="edit-year-target-3"
+                    min="1"
+                    placeholder="الهدف"
+                >
+            </div>
+        </div>
+
+        <div class="dialog-actions">
+            <button type="submit">حفظ</button>
+            <button type="button" id="cancel-edit-year">
+                إلغاء
+            </button>
+        </div>
+    </form>
+</dialog>
+
+    <script src="/GameDev/js/db.js"></script>
+    <script src="/GameDev/js/app.js"></script>
+
+<!-- قائمة إجراءات السنوات -->
+
+
+</body>
+</html>

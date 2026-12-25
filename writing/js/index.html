@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11151b">
+
+    <title>دفتر الكتابة</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <span class="brand-icon">✒</span>
+                <div>
+                    <h2>دفتر الكتابة</h2>
+                    <p>مساحة الكتابة الشخصية</p>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <a href="#" class="nav-link active" data-page="home">
+    <span>⌂</span>
+    الرئيسية
+</a>
+
+<a href="#" class="nav-link" data-page="years">
+    <span>▦</span>
+    السنوات
+</a>
+
+               <a href="#" class="nav-link" data-page="stories">
+    <span>▤</span>
+    القصص
+</a>
+
+                <a href="#" class="nav-link" data-page="statistics">
+    <span>▥</span>
+    الإحصائيات
+</a>
+            </nav>
+
+            <a href="#" class="nav-link" data-page="settings">
+    <span>⚙</span>
+    الإعدادات
+</a>
+<a href="/index.html">
+    <span>⚙</span>
+   اللوحة
+</a>
+        </aside>
+
+
+        <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div id="page-home" class="page-view">
+            <header class="page-header">
+                <div>
+                    <p class="welcome">مساحة الكتابة</p>
+                    <h1>الرئيسية</h1>
+                    <p class="subtitle">
+                        رحلتك الأدبية، سنة بعد سنة.
+                    </p>
+                </div>
+            </header>
+
+
+            <!-- مشروع السنة الحالية -->
+            <section class="project-section">
+
+    <div class="section-heading">
+        <h2>مشروع السنة</h2>
+        <span class="year-badge" id="current-year">2027</span>
+    </div>
+
+    <div class="project-card">
+
+        <div class="project-info">
+            <p class="project-type" id="year-type">أقصوصة</p>
+            <div class="main-number">
+                <strong id="year-completed">0</strong>
+                <span id="year-target">/ 365</span>
+            </div>
+            <p class="muted">قصة مكتملة</p>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="year-progress" style="width: 0%"></div>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-item">
+                <strong id="year-words">0</strong>
+                <span>إجمالي الكلمات</span>
+            </div>
+
+            <div class="stat-item">
+                <strong id="year-percentage">0%</strong>
+                <span>نسبة الإنجاز</span>
+            </div>
+
+        </div>
+
+        <div class="remaining">
+            
+            <span>المتبقي</span>
+            <strong id="year-remaining">365 أقصوصة</strong>
+            
+        </div>
+<button class="primary-button" id="add-story-button">
+    + إضافة قصة
+</button>
+    </div>
+
+</section>
+
+        
+            <!-- مشروع ألف ليلة وعشر -->
+            <section class="project-section">
+
+    <div class="section-heading">
+        <h2>ألف ليلة وعشر</h2>
+        <span class="project-icon">☾</span>
+    </div>
+
+    <div class="project-card">
+
+        <div class="main-number">
+            <strong id="nights-completed">0</strong>
+            <span id="nights-target">/ 1,110</span>
+        </div>
+
+        <p class="muted">ليلة مكتملة</p>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="nights-progress" style="width: 0%"></div>
+        </div>
+
+        <div class="project-dates">
+
+            <div>
+                <span>تاريخ البداية</span>
+                <strong id="nights-start">لم يحدد بعد</strong>
+            </div>
+
+            <div>
+                <span>موعد الانتهاء المتوقع</span>
+                <strong id="nights-end">بانتظار البداية</strong>
+            </div>
+
+        </div>
+
+        <div class="project-total">
+            <span>إجمالي الكلمات</span>
+            <strong id="nights-words">0</strong>
+        </div>
+
+        <button class="primary-button" id="complete-night-button">
+            + إكمال ليلة
+        </button>
+<button class="secondary-button" id="undo-night-button">
+    ↶ التراجع عن آخر ليلة
+</button>
+<button class="secondary-button" id="night-settings-button">
+    ⚙ إعداد المشروع
+</button>
+    </div>
+
+            </section>
+
+
+            <!-- مشروع الحكايات الخيالية -->
+            <section class="project-section">
+
+    <div class="section-heading">
+        <h2>الحكايات الخيالية</h2>
+        <span class="project-icon">✧</span>
+    </div>
+
+    <div class="project-card">
+
+        <div class="main-number">
+            <strong id="tales-completed">0</strong>
+            <span id="tales-target">/ 20</span>
+        </div>
+
+        <p class="muted">حكاية مكتملة</p>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="tales-progress" style="width: 0%"></div>
+        </div>
+
+        <p class="muted" id="tales-goal-description">
+            هدف عام غير مرتبط بسنة
+        </p>
+<button class="primary-button" id="add-tale-button">
+    + إضافة حكاية
+</button>
+<button class="secondary-button" id="tales-settings-button">
+    ⚙ إعداد المشروع
+</button>
+    </div>
+
+</section>
+
+
+            <!-- الملخص العام -->
+            <section class="project-section">
+
+                <h2>ملخص الكتابة</h2>
+
+              <div class="summary-grid">
+
+    <div class="project-card">
+        <strong id="summary-stories">0</strong>
+        <span>إجمالي القصص</span>
+    </div>
+
+    <div class="project-card">
+        <strong id="summary-words">0</strong>
+        <span>إجمالي الكلمات</span>
+    </div>
+
+</div>
+           </section>
+</div>
+
+<!-- صفحة السنوات -->
+<section id="page-years" class="page-view" hidden>
+
+    <header class="page-header">
+        <div>
+            <p class="welcome">خطة الكتابة</p>
+            <h1>السنوات</h1>
+            <p class="subtitle">
+                متابعة رحلتك الأدبية من سنة إلى أخرى.
+            </p>
+        </div>
+    </header>
+
+    <div class="project-card years-table-card">
+
+        <div class="section-heading">
+            <h2>الخطة السنوية</h2>
+            <span>2027 – 2032</span>
+        </div>
+
+        <div class="table-container">
+            <table class="years-table">
+                <thead>
+                    <tr>
+                        <th>السنة</th>
+                        <th>نوع العمل</th>
+                        <th>الهدف</th>
+                        <th>المكتمل</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+
+                <tbody id="years-table-body">
+                    <!-- تضاف السنوات تلقائيًا بواسطة JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    </section>
+<!-- صفحة القصص -->
+<section id="page-stories" class="page-view" hidden>
+
+    <header class="page-header">
+        <div>
+            <p class="welcome">أرشيف الكتابة</p>
+            <h1>القصص</h1>
+            <p class="subtitle">
+                جميع قصصك السنوية في مكان واحد.
+            </p>
+        </div>
+    </header>
+<!-- أدوات البحث والتصفية -->
+<div class="stories-toolbar">
+<!-- جدول القصص -->
+<div class="project-card stories-table-card">
+<input
+        type="search"
+        id="story-search"
+        placeholder="ابحثي عن قصة..."
+    >
+
+    <select id="story-year-filter">
+        <option value="all">جميع السنوات</option>
+    </select>
+
+    <select id="story-status-filter">
+        <option value="all">جميع الحالات</option>
+        <option value="writing">قيد الكتابة</option>
+        <option value="completed">مكتملة</option>
+        <option value="postponed">مؤجلة</option>
+    </select>
+    <div class="section-heading">
+        <h2>سجل القصص</h2>
+        <span id="stories-count">0 قصة</span>
+    </div>
+
+    <div class="table-container">
+        <table class="stories-table">
+            <thead>
+                <tr>
+                    <th>العنوان</th>
+                    <th>السنة</th>
+                    <th>نوع العمل</th>
+                    <th>الكلمات</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+
+            <tbody id="stories-table-body">
+                <!-- تضاف القصص تلقائيًا بواسطة JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <p id="stories-empty-message" class="muted">
+        لا توجد قصص مسجلة حتى الآن.
+    </p>
+
+</div>
+    
+
+</div>
+
+</section>
+<!-- صفحة الإحصائيات -->
+<section id="page-statistics" class="page-view" hidden>
+
+    <header class="page-header">
+        
+        <div>
+            <p class="welcome">رحلة الكتابة بالأرقام</p>
+            <h1>الإحصائيات</h1>
+            <p class="subtitle">
+                نظرة عامة على إنتاجك الكتابي وتطورك عبر السنوات.
+            </p>
+        </div>
+    </header>
+<div class="summary-grid statistics-summary">
+
+    <div class="summary-card">
+        <p>إجمالي الكلمات</p>
+        <h2 id="stats-total-words">0</h2>
+    </div>
+
+    <div class="summary-card">
+        <p>إجمالي القصص</p>
+        <h2 id="stats-total-stories">0</h2>
+    </div>
+
+    <div class="summary-card">
+        <p>متوسط كلمات القصة</p>
+        <h2 id="stats-average-words">0</h2>
+    </div>
+
+</div>
+<div class="project-card statistics-chart-card">
+
+    <div class="section-heading">
+        <h2>الإنتاج الكتابي</h2>
+
+        <select id="stats-year-filter">
+            <option value="all">جميع السنوات</option>
+        </select>
+    </div>
+
+    <div class="statistics-chart-container">
+        <canvas id="writing-chart"></canvas>
+    </div>
+
+</div>
+</section>
+<!-- صفحة الإعدادات -->
+<section id="page-settings" class="page-view" hidden>
+
+    <header class="page-header">
+        <div>
+            <p class="welcome">تخصيص دفتر الكتابة</p>
+            <h1>الإعدادات</h1>
+            <p class="subtitle">
+                إعدادات التطبيق وتفضيلاتك.
+            </p>
+        </div>
+    </header>
+<div class="project-card settings-card">
+
+    <div class="section-heading">
+        <h2>النسخ الاحتياطي</h2>
+    </div>
+
+    <p class="muted">
+        احتفظي بنسخة من بياناتك لاستعادتها عند الحاجة.
+    </p>
+
+    <div class="settings-actions">
+
+        <div>
+            <h3>تصدير البيانات</h3>
+            <p>تنزيل نسخة احتياطية بصيغة JSON.</p>
+            <button id="export-backup-button" class="primary-button">
+                تصدير نسخة احتياطية
+            </button>
+        </div>
+
+        <div>
+            <h3>استعادة البيانات</h3>
+            <p>استبدال البيانات الحالية ببيانات نسخة احتياطية سابقة.</p>
+
+            <input
+                type="file"
+                id="import-backup-file"
+                accept=".json,application/json"
+                hidden
+            >
+
+            <button id="import-backup-button" class="secondary-button">
+                استيراد نسخة احتياطية
+            </button>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+    </main>
+
+<!-- نافذة إضافة قصة -->
+<dialog id="story-dialog">
+    <form id="story-form">
+        <h2 id="story-dialog-title">إضافة قصة</h2>
+
+        <input type="hidden" name="storyId">
+
+        <label>
+            عنوان القصة
+            <input type="text" name="title" required>
+        </label>
+
+        <label>
+            عناوين بديلة
+            <input type="text" name="alternateTitles"
+                   placeholder="افصلي بين العناوين بفاصلة">
+        </label>
+
+        <label>
+            عدد الكلمات
+            <input type="number" name="words" min="0" value="0" required>
+        </label>
+
+        <label>
+            تاريخ الإنجاز
+            <input type="date" name="date">
+        </label>
+
+        <label>
+            الحالة
+            <select name="status">
+                <option value="writing">قيد الكتابة</option>
+                <option value="completed">مكتملة</option>
+                <option value="postponed">مؤجلة</option>
+            </select>
+        </label>
+
+        <div class="dialog-actions">
+            <button type="submit" class="primary-button">حفظ</button>
+            <button type="button" class="secondary-button"
+                    data-close="story-dialog">إلغاء</button>
+        </div>
+    </form>
+</dialog>
+
+
+<!-- نافذة إكمال ليلة -->
+<dialog id="night-dialog">
+    <form id="night-form">
+        <h2>إكمال ليلة</h2>
+
+        <label>
+            عدد الكلمات
+            <input type="number" name="words" min="0" value="0" required>
+        </label>
+
+        <div class="dialog-actions">
+            <button type="submit" class="primary-button">تأكيد</button>
+            <button type="button" class="secondary-button" data-close="night-dialog">إلغاء</button>
+        </div>
+    </form>
+</dialog>
+
+
+<!-- نافذة إضافة حكاية -->
+<dialog id="tale-dialog">
+    <form id="tale-form">
+        <h2>إضافة حكاية خيالية</h2>
+
+        <label>
+            عنوان الحكاية
+            <input type="text" name="title" required>
+        </label>
+
+        <label>
+            عدد الكلمات
+            <input type="number" name="words" min="0" value="0" required>
+        </label>
+
+        <label>
+            تاريخ الإنجاز
+            <input type="date" name="date">
+        </label>
+
+        <div class="dialog-actions">
+            <button type="submit" class="primary-button">حفظ</button>
+            <button type="button" class="secondary-button" data-close="tale-dialog">إلغاء</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- إعدادات ألف ليلة وعشر -->
+<dialog id="night-settings-dialog">
+    <form id="night-settings-form">
+        <h2>إعدادات ألف ليلة وعشر</h2>
+
+        <label>
+            تاريخ بداية المشروع
+            <input type="date" name="startDate">
+        </label>
+
+        <div class="dialog-actions">
+            <button type="submit" class="primary-button">حفظ</button>
+            <button type="button" class="secondary-button" data-close="night-settings-dialog">إلغاء</button>
+        </div>
+    </form>
+</dialog>
+
+
+<!-- إعدادات الحكايات الخيالية -->
+<dialog id="tales-settings-dialog">
+    <form id="tales-settings-form">
+        <h2>إعدادات الحكايات الخيالية</h2>
+
+        <label>
+            العدد المستهدف للحكايات
+            <input
+                type="number"
+                name="target"
+                min="1"
+                placeholder="مثال: 20"
+            >
+        </label>
+
+        <label>
+            <input type="checkbox" name="noTarget">
+            لا أريد تحديد هدف عددي
+        </label>
+
+        <div class="dialog-actions">
+            <button type="submit" class="primary-button">حفظ</button>
+            <button type="button" class="secondary-button" data-close="tales-settings-dialog">إلغاء</button>
+        </div>
+    </form>
+</dialog>
+
+    <script src="../js/db.js"></script>
+    <script src="../js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

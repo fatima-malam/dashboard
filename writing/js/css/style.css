@@ -1,0 +1,701 @@
+
+/* =========================
+   1. المتغيرات الأساسية
+========================= */
+
+:root {
+    --bg: #11151b;
+    --sidebar: #191f27;
+    --card: #222b33;
+    --card-hover: #29343d;
+
+    --border: #303a44;
+
+    --text: #e5e9e9;
+    --muted: #9aa5b1;
+
+    --accent: #a8c7b5;
+    --accent-dark: #34483f;
+
+    --gold: #c7ae85;
+
+    --radius: 12px;
+}
+
+
+/* =========================
+   2. الإعدادات العامة
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.7;
+}
+
+button {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================
+   3. هيكل التطبيق
+========================= */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   4. القائمة الجانبية
+========================= */
+
+.sidebar {
+    width: 245px;
+    background: var(--sidebar);
+    border-left: 1px solid var(--border);
+
+    padding: 28px 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 8px 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: #293a39;
+    color: var(--accent);
+
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.brand h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    margin-top: 30px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 11px 13px;
+
+    border-radius: 9px;
+
+    color: var(--muted);
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+.nav-link span {
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.nav-link:hover {
+    background: var(--card);
+    color: var(--text);
+}
+
+.nav-link.active {
+    background: #303c40;
+    color: #dce9e2;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* =========================
+   5. المحتوى الرئيسي
+========================= */
+
+.main-content {
+    flex: 1;
+
+    width: 100%;
+    max-width: 1150px;
+
+    margin: 0 auto;
+    padding: 42px 45px;
+}
+
+.page-header {
+    margin-bottom: 35px;
+}
+
+.welcome {
+    color: var(--accent);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.page-header h1 {
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+
+/* =========================
+   6. أقسام المشاريع
+========================= */
+
+.project-section {
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 13px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.year-badge {
+    background: var(--accent-dark);
+    color: var(--accent);
+
+    padding: 4px 12px;
+    border-radius: 20px;
+
+    font-size: 12px;
+}
+
+.project-icon {
+    color: var(--gold);
+    font-size: 23px;
+}
+
+
+/* =========================
+   7. البطاقات
+========================= */
+
+.project-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 23px;
+
+    transition: background 0.2s;
+}
+
+.project-card:hover {
+    background: var(--card-hover);
+}
+
+.project-type {
+    color: var(--accent);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.main-number {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+
+    margin-top: 5px;
+}
+
+.main-number strong {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.main-number span {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================
+   8. شريط التقدم
+========================= */
+
+.progress-track {
+    height: 7px;
+
+    background: #39434c;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin: 17px 0;
+}
+
+.progress-fill {
+    height: 100%;
+
+    background: var(--accent);
+    border-radius: 20px;
+
+    transition: width 0.3s;
+}
+
+
+/* =========================
+   9. الإحصائيات
+========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+
+    margin-top: 22px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.stat-item strong {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.stat-item span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.remaining {
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 1px solid var(--border);
+
+    margin-top: 20px;
+    padding-top: 15px;
+
+    font-size: 13px;
+}
+
+.remaining span {
+    color: var(--muted);
+}
+
+
+/* =========================
+   10. تواريخ المشاريع
+========================= */
+
+.project-dates {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+
+    margin-top: 22px;
+}
+
+.project-dates div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.project-dates span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.project-dates strong {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.project-total {
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 1px solid var(--border);
+
+    margin-top: 20px;
+    padding-top: 15px;
+
+    font-size: 13px;
+}
+
+.project-total span {
+    color: var(--muted);
+}
+
+
+/* =========================
+   11. الأزرار
+========================= */
+
+.primary-button {
+    width: 100%;
+
+    margin-top: 20px;
+    padding: 11px;
+
+    background: var(--accent-dark);
+    color: #d6e9dc;
+
+    border: 1px solid #43594e;
+    border-radius: 9px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: #40594b;
+}
+
+.primary-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   12. الملخص العام
+========================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.summary-grid .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.summary-grid strong {
+    font-size: 25px;
+}
+
+.summary-grid span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================
+   13. الشاشات الصغيرة
+========================= */
+
+@media (max-width: 850px) {
+
+    .sidebar {
+        width: 190px;
+        padding: 22px 12px;
+    }
+
+    .main-content {
+        padding: 30px 22px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+
+        border-left: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        padding-bottom: 12px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 12px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+        padding: 8px;
+        gap: 5px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        padding: 25px 16px;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    .project-card {
+        padding: 18px;
+    }
+
+}
+
+/* نوافذ الإدخال */
+
+dialog {
+    width: min(440px, calc(100% - 32px));
+    padding: 28px;
+    border: 1px solid #39434e;
+    border-radius: 14px;
+    background: #222b33;
+    color: #e8edf0;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+dialog h2 {
+    margin: 0 0 24px;
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+dialog label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #c4cdd4;
+}
+
+dialog input,
+dialog select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #39434e;
+    border-radius: 7px;
+    background: #191f27;
+    color: #e8edf0;
+    font: inherit;
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.dialog-actions button {
+    flex: 1;
+}
+
+.secondary-button {
+    padding: 10px 16px;
+    border: 1px solid #39434e;
+    border-radius: 7px;
+    background: transparent;
+    color: #e8edf0;
+    cursor: pointer;
+    font: inherit;
+}
+.page-view[hidden] {
+    display: none !important;
+}
+/* تمييز السنة النشطة */
+.years-table .current-year-row {
+    background: rgba(105, 214, 214, 0.10);
+    outline: 1px solid rgba(105, 214, 214, 0.35);
+    outline-offset: -1px;
+}
+
+.years-table .current-year-row td:first-child {
+    color: #69d6d6;
+    font-weight: 700;
+}
+/* Years Table */
+
+.years-table-card {
+    overflow: hidden;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.years-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.years-table th,
+.years-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    white-space: nowrap;
+}
+
+.years-table th {
+    color: #69d6d6;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.years-table td {
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+.years-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Active Year */
+
+.years-table .current-year-row {
+    background: rgba(105, 214, 214, 0.10);
+    outline: 1px solid rgba(105, 214, 214, 0.35);
+    outline-offset: -1px;
+}
+
+.years-table .current-year-row td:first-child {
+    color: #69d6d6;
+    font-weight: 700;
+}
+/* Year Status */
+
+.year-status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.year-status.success {
+    color: #7ed6a5;
+    background: rgba(126, 214, 165, 0.12);
+}
+
+.year-status.failed {
+    color: #e69a9a;
+    background: rgba(230, 154, 154, 0.12);
+}
+
+.year-status.upcoming {
+    color: #a5a5b5;
+    background: rgba(165, 165, 181, 0.10);
+}
+/* إخفاء الصفحات غير النشطة */
+#page-home[hidden],
+#page-years[hidden] {
+    display: none !important;
+}
+
+/* Statistics Chart */
+
+.statistics-chart-card {
+    margin-top: 24px;
+}
+
+.statistics-chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    margin-top: 20px;
+}
+
+.statistics-chart-card .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+#stats-year-filter {
+    min-width: 150px;
+}
