@@ -3,4 +3,4 @@ function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(D
 async function getYears(){const db=await openDB();return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>{db.close();resolve(r.result)};r.onerror=()=>{db.close();reject(r.error)};});}
 async function putYear(item){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(item);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};});}
 async function replaceYears(items){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite"),store=tx.objectStore(STORE);store.clear();items.forEach(x=>store.put(x));tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};});}
-function defaultYears(){return Array.from({length:COUNT},(_,i)=>({year:START+i,age:"",quran:0,hadith:0,quranNotes:""}));}
+function defaultYears(){return Array.from({length:COUNT},(_,i)=>({year:START+i,age:"",quran:0,hadith:0,quranDone:0,hadithDone:0,quranNotes:""}));}
