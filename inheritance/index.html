@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11151b">
+  <title>لوحة الإرث المستحق</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✦</span><div><h2>الإرث المستحق</h2><p>خطة السنوات القادمة</p></div></div>
+    <nav class="navigation">
+      <button class="nav-link active" data-page="home"><span>⌂</span>الرئيسية</button>
+      <button class="nav-link" data-page="years"><span>▦</span>السنوات</button>
+      <button class="nav-link" data-page="statistics"><span>▥</span>الإحصائيات</button>
+      <button class="nav-link" data-page="settings"><span>⚙</span>الإعدادات</button>
+    </nav>
+    <a class="back-link" href="../index.html">↩ العودة إلى اللوحة</a>
+  </aside>
+  <main class="main-content">
+    <section id="page-home" class="page-view">
+      <header class="page-header"><p class="eyebrow">رحلة ممتدة عبر السنوات</p><h1>الرئيسية</h1><p class="subtitle">أهداف السنة الحالية ومتابعة خطتك.</p></header>
+      <div class="section-heading"><h2>أهداف السنة</h2><span class="year-badge" id="home-year">2027</span></div>
+      <div class="goal-grid">
+        <article class="goal-card"><span class="goal-icon">◉</span><p>العمر</p><strong id="home-age">—</strong></article>
+        <article class="goal-card"><span class="goal-icon">۞</span><p>أجزاء القرآن</p><strong id="home-quran">0</strong></article>
+        <article class="goal-card"><span class="goal-icon">✧</span><p>عدد الأحاديث</p><strong id="home-hadith">0</strong></article>
+      </div>
+      <section class="panel quran-plan">
+        <div class="section-heading"><div><h2>خطة القرآن وملاحظاتها</h2><p class="muted">معلومات نصية مستقلة عن عدد الأجزاء، ومحفوظة لكل سنة.</p></div><span class="small-year" id="plan-year">2027</span></div>
+        <textarea id="quran-notes" rows="8" placeholder="اكتبي هنا خطة الحفظ والمراجعة أو أي معلومات تريدين ربطها بهدف القرآن..."></textarea>
+        <p class="save-status" id="save-status" aria-live="polite">تُحفظ التغييرات تلقائيًا.</p>
+      </section>
+    </section>
+
+    <section id="page-years" class="page-view" hidden>
+      <header class="page-header"><p class="eyebrow">الخطة السنوية</p><h1>السنوات</h1><p class="subtitle">عدّلي القيم مباشرة داخل الجدول؛ تُحفظ تلقائيًا.</p></header>
+      <div class="panel">
+        <div class="section-heading"><h2>خطة 2027–2034</h2><span class="muted">8 سنوات</span></div>
+        <div class="table-wrap"><table><thead><tr><th>السنة</th><th>العمر</th><th>أجزاء القرآن</th><th>عدد الأحاديث</th></tr></thead><tbody id="years-table-body"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="page-statistics" class="page-view" hidden>
+      <header class="page-header"><p class="eyebrow">نظرة عامة</p><h1>الإحصائيات</h1><p class="subtitle">ملخص الأهداف المسجلة في السنوات الثماني.</p></header>
+      <div class="goal-grid">
+        <article class="goal-card"><p>مجموع أجزاء القرآن</p><strong id="stats-quran">0</strong></article>
+        <article class="goal-card"><p>مجموع الأحاديث</p><strong id="stats-hadith">0</strong></article>
+        <article class="goal-card"><p>عدد السنوات</p><strong>8</strong></article>
+      </div>
+    </section>
+
+    <section id="page-settings" class="page-view" hidden>
+      <header class="page-header"><p class="eyebrow">حماية بياناتك</p><h1>الإعدادات</h1><p class="subtitle">استيراد نسخة احتياطية أو تصدير بيانات اللوحة.</p></header>
+      <div class="panel backup-panel">
+        <div><h2>تصدير البيانات</h2><p class="muted">تنزيل جميع السنوات وخطط القرآن في ملف JSON.</p><button class="primary-button" id="export-button">تصدير نسخة احتياطية</button></div>
+        <div class="divider"></div>
+        <div><h2>استيراد البيانات</h2><p class="muted">استعادة نسخة سابقة واستبدال البيانات الحالية.</p><input type="file" id="import-file" accept=".json,application/json" hidden><button class="secondary-button" id="import-button">اختيار ملف للاستيراد</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="./js/db.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
