@@ -59,3 +59,15 @@ renderTable();renderHome();renderStats();
 (async()=>{try{await initNoteEditors();const stored=await getYears(),base=defaultYears();years=base.map(b=>normalizeYear({...b,...(stored.find(x=>x.year===b.year)||{})}));if(!stored.length)await replaceYears(years);render();}catch(err){console.error(err);render();alert("تعذر تحميل محررات الملاحظات أو قاعدة البيانات. أعيدي تحميل الصفحة، وإذا استمر الخطأ أبلغيني.");}})();
 $("#umrah-count-button").addEventListener("click",async()=>{const d=getYear(currentYear());if(d.archived||d.umrahDone)return;remember(d.year);await updateYear({...d,umrahDone:true});});
 $("#visit-count-button").addEventListener("click",async()=>{const d=getYear(currentYear()),m=new Date().getMonth()+1;if(d.archived||(d.visitMonths||[]).includes(m))return;remember(d.year);await updateYear({...d,visitMonths:[...(d.visitMonths||[]),m]});});
+
+
+// Theme preference: persisted locally, independent of yearly progress data.
+function applyTheme(theme){
+ const selected=theme==="nature"?"nature":"night";
+ document.body.dataset.theme=selected;
+ const picker=$("#theme-select");if(picker)picker.value=selected;
+ try{localStorage.setItem("inheritance-dashboard-theme",selected);}catch{}
+}
+const savedTheme=(()=>{try{return localStorage.getItem("inheritance-dashboard-theme")||"night";}catch{return "night";}})();
+applyTheme(savedTheme);
+$("#theme-select")?.addEventListener("change",e=>applyTheme(e.target.value));
