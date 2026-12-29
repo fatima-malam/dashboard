@@ -29,7 +29,7 @@ function saveEditorNotes(field){
  if(loadingNotes)return;const y=currentYear(),d=getYear(y);if(d.archived)return;
  d[field+"Notes"]=noteEditors[field].getMarkdown();years=years.map(x=>x.year===y?d:x);
  $("#save-status").textContent="جارٍ الحفظ...";clearTimeout(notesTimer);
- notesTimer=setTimeout(async()=>{try{await putYear(structuredClone(d));$("#save-status").textContent="تم حفظ الملاحظات بصيغة Markdown.";}catch{$("#save-status").textContent="تعذر حفظ الملاحظات.";}},450);
+ notesTimer=setTimeout(async()=>{try{const latest=getYear(y);if(latest.archived)return;latest[field+"Notes"]=noteEditors[field].getMarkdown();await putYear(latest);years=years.map(x=>x.year===y?latest:x);$("#save-status").textContent="تم حفظ الملاحظات بصيغة Markdown.";}catch{$("#save-status").textContent="تعذر حفظ الملاحظات.";}},450);
 }
 function initNoteEditors(){
  const placeholders={quran:"خطة حفظ القرآن ومراجعته...",hadith:"خطة حفظ الأحاديث ومراجعتها...",names:"خطة حفظ الأسماء الحسنى ومراجعتها..."};
