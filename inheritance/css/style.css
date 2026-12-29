@@ -41,3 +41,35 @@
 .minimum-goals .progress-meta{flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 16px}
 .minimum-goals .progress-meta span:last-child{color:var(--accent)}
 @media(max-width:760px){.minimum-goals .goal-grid{grid-template-columns:1fr}}
+
+
+/* Theme switcher and temporary background image */
+:root{--bg:#101722;--side:#151f2b;--card:#1b2938;--border:#304254;--text:#edf2f6;--muted:#a6b5c3;--accent:#d6b875;--dark:#5c4a2b}
+body{position:relative;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(8,14,23,.88),rgba(13,25,39,.82)),url("../قيد%20العمل.jpeg") center/cover no-repeat;opacity:1}
+.app{position:relative;min-height:100vh}
+.sidebar{background:rgba(13,22,33,.92);backdrop-filter:blur(14px)}
+.goal-card,.panel{background:rgba(27,41,56,.91);backdrop-filter:blur(12px)}
+.brand-icon{background:#3b3528;color:#e4c987}
+.nav-link:hover,.nav-link.active{background:#344254;color:#f2e8d1}
+.year-badge{background:#3b3528;color:#e4c987}
+.primary-button{background:#5c4a2b;color:#fff0cc;border-color:#9d8554}
+.count-button{color:var(--accent)}
+.goal-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:8px;border-radius:12px;background:rgba(214,184,117,.13);font-size:22px}
+.theme-panel{margin:0 0 18px}
+.theme-setting{display:flex;align-items:center;gap:16px;margin-top:14px;color:var(--text);font-size:13px}
+.theme-setting select{min-width:220px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--side);color:var(--text)}
+body[data-theme="nature"]{--bg:#dce9e8;--side:#eaf2ed;--card:#f4f8f3;--border:#c3d7d1;--text:#29434a;--muted:#647d80;--accent:#397d80;--dark:#356c65}
+body[data-theme="nature"]::before{background:linear-gradient(135deg,rgba(14,43,49,.35),rgba(21,67,68,.25)),url("../قيد%20العمل.jpeg") center/cover no-repeat}
+body[data-theme="nature"] .sidebar{background:rgba(232,242,237,.94)}
+body[data-theme="nature"] .goal-card,body[data-theme="nature"] .panel{background:rgba(245,250,246,.93)}
+body[data-theme="nature"] .brand-icon{background:#d3e5dd;color:#367b78}
+body[data-theme="nature"] .nav-link:hover,body[data-theme="nature"] .nav-link.active{background:#d4e5df;color:#285b5b}
+body[data-theme="nature"] .year-badge{background:#d5e7e0;color:#286b6b}
+body[data-theme="nature"] .primary-button{background:#356c65;color:#fff;border-color:#356c65}
+body[data-theme="nature"] .secondary-button,body[data-theme="nature"] .row-action{background:#e4eeea;color:#29434a;border-color:#c3d7d1}
+body[data-theme="nature"] textarea,body[data-theme="nature"] .markdown-editor,body[data-theme="nature"] .edit-dialog input,body[data-theme="nature"] table input{background:#edf4ef;color:#29434a}
+body[data-theme="nature"] .markdown-editor .milkdown .editor,body[data-theme="nature"] .markdown-editor .milkdown .editor p{color:#29434a}
+body[data-theme="nature"] .goal-icon{background:#dcece5}
+body[data-theme="nature"] .theme-setting select{background:#f4f8f3;color:#29434a}
+@media(max-width:760px){.theme-setting{align-items:stretch;flex-direction:column;gap:6px}.theme-setting select{width:100%;min-width:0}}
