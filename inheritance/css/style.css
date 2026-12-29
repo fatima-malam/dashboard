@@ -6,3 +6,16 @@
 
 /* Independent yearly notes */
 #undo-button{margin:0 0 18px} .notes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.notes-grid label{display:flex;flex-direction:column;gap:8px;color:var(--accent);font-size:14px}.notes-grid textarea{min-height:180px;flex:1}.notes-grid textarea:read-only{opacity:.65;cursor:default}@media(max-width:760px){.notes-grid{grid-template-columns:1fr}.notes-grid textarea{min-height:120px}}
+
+/* Markdown WYSIWYG editors */
+.markdown-editor{width:100%;min-width:0;direction:rtl;text-align:right}
+.markdown-editor .toastui-editor-defaultUI{border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#171e25}
+.markdown-editor .toastui-editor-toolbar{background:#202a32;border-bottom:1px solid var(--border)}
+.markdown-editor .toastui-editor-toolbar button{filter:invert(.82)}
+.markdown-editor .toastui-editor-ww-container,.markdown-editor .toastui-editor-md-container{background:#171e25}
+.markdown-editor .toastui-editor-contents,.markdown-editor .ProseMirror{color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8;text-align:right}
+.markdown-editor .toastui-editor-contents p,.markdown-editor .ProseMirror p{color:var(--text)}
+.markdown-editor .toastui-editor-contents h1,.markdown-editor .toastui-editor-contents h2,.markdown-editor .toastui-editor-contents h3{color:var(--accent)}
+.markdown-editor .toastui-editor-ww-container .toastui-editor-contents{padding:14px}
+.markdown-editor.editor-readonly .toastui-editor-defaultUI{opacity:.72}
+.markdown-editor .toastui-editor-mode-switch{display:none}
