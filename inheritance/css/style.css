@@ -140,3 +140,29 @@ body[data-theme="nature"] .minimum-item{background:rgba(255,255,255,.58)}
  .main-goal{min-height:105px;padding:13px 15px}
  .minimum-items{grid-template-columns:1fr}
 }
+
+
+/* Sidebar as a softly rounded floating card */
+.sidebar{
+  align-self:stretch;
+  margin:18px 0 18px 18px;
+  min-height:calc(100vh - 36px);
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:0 12px 34px rgba(0,0,0,.16);
+  overflow:hidden;
+}
+body[data-theme="nature"] .sidebar{
+  border-color:rgba(112,151,139,.35);
+  box-shadow:0 12px 30px rgba(53,91,82,.12);
+}
+@media(max-width:760px){
+  .sidebar{
+    min-height:0;
+    margin:12px 12px 0;
+    width:auto;
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+  }
+}
