@@ -1,32 +1,205 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#11151b"><title>لوحة الإرث المستحق</title><link rel="stylesheet" href="https://esm.sh/@milkdown/kit/prose/view/style/prosemirror.css"><link rel="stylesheet" href="./css/style.css"></head>
-<body><div class="app">
-<aside class="sidebar"><div class="brand"><span class="brand-icon">✦</span><div><h2>الإرث المستحق</h2><p>خطة السنوات القادمة</p></div></div>
-<nav class="navigation"><button class="nav-link active" data-page="home"><span>⌂</span>الرئيسية</button><button class="nav-link" data-page="years"><span>▦</span>السنوات</button><button class="nav-link" data-page="statistics"><span>▥</span>الإحصائيات</button><button class="nav-link" data-page="settings"><span>⚙</span>الإعدادات</button></nav>
-<a class="back-link" href="../index.html">↩ العودة إلى اللوحة</a></aside>
-<main class="main-content">
-<section id="page-home" class="page-view"><header class="page-header"><p class="eyebrow">رحلة ممتدة عبر السنوات</p><h1>الرئيسية</h1><p class="subtitle">تابعي إنجازات السنة الحالية وأهدافها.</p></header>
-<button class="secondary-button" id="undo-button" disabled>↶ التراجع عن آخر عملية</button>
-<div class="section-heading"><h2>أهداف السنة</h2><span class="year-badge" id="home-year">2027</span></div>
-<div class="goal-grid">
-<article class="goal-card progress-card"><span class="goal-icon">۞</span><p>الأجزاء المتبقية من القرآن</p><button class="count-button" id="quran-count-button" type="button" aria-label="تسجيل حفظ جزء من القرآن"><strong id="home-quran-remaining">0</strong></button><small>اضغطي على العدد عند حفظ جزء</small><div class="progress-meta"><span>المحفوظ: <b id="home-quran-done">0</b></span><span>الهدف: <b id="home-quran-target">0</b></span></div></article>
-<article class="goal-card progress-card"><span class="goal-icon">✧</span><p>الأحاديث المتبقية</p><button class="count-button" id="hadith-count-button" type="button" aria-label="تسجيل حفظ حديث"><strong id="home-hadith-remaining">0</strong></button><small>اضغطي على العدد عند حفظ حديث</small><div class="progress-meta"><span>المحفوظ: <b id="home-hadith-done">0</b></span><span>الهدف: <b id="home-hadith-target">0</b></span></div></article>
-<article class="goal-card progress-card"><span class="goal-icon">✧</span><p>الأسماء الحسنى المتبقية</p><button class="count-button" id="names-count-button" type="button" aria-label="تسجيل حفظ اسم"><strong id="home-names-remaining">0</strong></button><small>اضغطي عند حفظ اسم</small><div class="progress-meta"><span>المحفوظ: <b id="home-names-done">0</b></span><span>الهدف: <b id="home-names-target">0</b></span></div></article>
-<article class="goal-card progress-card"><span class="goal-icon">✦</span><p>العمرة</p><button class="count-button" id="umrah-count-button" type="button"><strong id="home-umrah">1</strong></button><small>اضغطي لتسجيل العمرة</small><div class="progress-meta"><span>الحد الأدنى: <b>مرة واحدة سنويًا</b></span><span id="umrah-status"></span></div></article>
-<article class="goal-card progress-card"><span class="goal-icon">✦</span><p>زيارة الحرم كل شهر</p><button class="count-button" id="visit-count-button" type="button"><strong id="home-visit">1</strong></button><small>اضغطي لتسجيل زيارة الشهر الحالي</small><div class="progress-meta"><span>الحد الأدنى: <b>زيارة كل شهر</b></span><span>الشهر الحالي: <b id="visit-month"></b></span><span id="visit-status"></span></div></article>
-</div>
-
-<section class="panel notes-panel"><div class="section-heading"><div><h2>خطط وملاحظات السنة</h2><p class="muted">ملاحظات مستقلة لكل هدف، تُحفظ تلقائيًا لكل سنة.</p></div><span class="small-year" id="plan-year">2027</span></div>
-<div class="notes-grid">
-<label>القرآن<div class="markdown-editor" id="quran-notes"></div></label>
-<label>الحديث<div class="markdown-editor" id="hadith-notes"></div></label>
-<label>الأسماء الحسنى<div class="markdown-editor" id="names-notes"></div></label>
-</div><p class="save-status" id="save-status" aria-live="polite">تُحفظ التغييرات تلقائيًا.</p></section></section>
-<section id="page-years" class="page-view" hidden><header class="page-header"><p class="eyebrow">الخطة السنوية</p><h1>السنوات</h1><p class="subtitle">استخدمي زر الخيارات في كل صف لتعديل بيانات السنة.</p></header><div class="panel"><div class="section-heading"><h2>خطة 2027–2034</h2><span class="muted">8 سنوات</span></div><div class="table-wrap"><table><thead><tr><th>السنة</th><th>العمر</th><th>أجزاء القرآن</th><th>عدد الأحاديث</th><th>الأسماء الحسنى</th><th>خيارات</th></tr></thead><tbody id="years-table-body"></tbody></table></div></div></section>
-<section id="page-statistics" class="page-view" hidden><header class="page-header"><p class="eyebrow">نظرة على الإنجاز</p><h1>الإحصائيات</h1><p class="subtitle">إجمالي ما تم حفظه وتسجيل إنجازه عبر السنوات.</p></header><div class="goal-grid"><article class="goal-card"><p>الأجزاء المحفوظة</p><strong id="stats-quran">0</strong></article><article class="goal-card"><p>الأحاديث المحفوظة</p><strong id="stats-hadith">0</strong></article><article class="goal-card"><p>الأسماء الحسنى المحفوظة</p><strong id="stats-names">0</strong></article></div></section>
-<section id="page-settings" class="page-view" hidden><header class="page-header"><p class="eyebrow">حماية بياناتك</p><h1>الإعدادات</h1><p class="subtitle">استيراد نسخة احتياطية أو تصدير بيانات اللوحة.</p></header><div class="panel backup-panel"><div><h2>تصدير البيانات</h2><p class="muted">تنزيل جميع السنوات والأهداف والإنجازات وخطط القرآن في ملف JSON.</p><button class="primary-button" id="export-button">تصدير نسخة احتياطية</button></div><div class="divider"></div><div><h2>استيراد البيانات</h2><p class="muted">استعادة نسخة سابقة واستبدال البيانات الحالية.</p><input type="file" id="import-file" accept=".json,application/json" hidden><button class="secondary-button" id="import-button">اختيار ملف للاستيراد</button></div></div></section>
-</main></div>
-<dialog id="archive-dialog" class="edit-dialog"><form id="archive-form"><div class="section-heading"><h2>أرشفة السنة <span id="archive-year-title"></span></h2></div><p>هل تم تحقيق الأهداف؟ اختاري الأهداف التي تحققت، أو اتركيها دون تحديد.</p><label class="archive-check"><input type="checkbox" name="achieved" value="quran"> القرآن</label><label class="archive-check"><input type="checkbox" name="achieved" value="hadith"> الحديث</label><label class="archive-check"><input type="checkbox" name="achieved" value="names"> الأسماء الحسنى</label><p class="muted">بعد الأرشفة لن تكون السنة قابلة للتعديل.</p><div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-archive">إلغاء</button><button type="submit" class="primary-button">أرشفة السنة</button></div></form></dialog>
-<dialog id="edit-dialog" class="edit-dialog"><form id="edit-form"><div class="section-heading"><h2>تعديل بيانات السنة <span id="edit-year-title"></span></h2><button type="button" class="icon-button" id="close-dialog" aria-label="إغلاق">×</button></div><input type="hidden" id="edit-year"><label>العمر<input id="edit-age" type="number" min="0" step="1"></label><label>هدف أجزاء القرآن<input id="edit-quran" type="number" min="0" step="1" required></label><label>هدف الأحاديث<input id="edit-hadith" type="number" min="0" step="1" required></label><label>هدف الأسماء الحسنى<input id="edit-names" type="number" min="0" max="99" step="1" required></label><div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-edit">إلغاء</button><button type="submit" class="primary-button">حفظ التعديلات</button></div></form></dialog>
-<script src="./js/db.js"></script><script type="module" src="./js/app.js"></script></body></html>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="theme-color" content="#11151b">
+		<title>لوحة الإرث المستحق</title>
+		<link rel="stylesheet" href="https://esm.sh/@milkdown/kit/prose/view/style/prosemirror.css">
+		<link rel="stylesheet" href="./css/style.css">
+	</head>
+	<body>
+		<div class="app">
+			<aside class="sidebar">
+				<div class="brand">
+					<span class="brand-icon">✦</span>
+					<div>
+						<h2>الإرث المستحق</h2>
+						<p>خطة السنوات القادمة</p>
+					</div>
+				</div>
+				<nav class="navigation">
+					<button class="nav-link active" data-page="home"><span>⌂</span>الرئيسية</button><button class="nav-link" data-page="years"><span>▦</span>السنوات</button><button class="nav-link" data-page="statistics"><span>▥</span>الإحصائيات</button><button class="nav-link" data-page="settings"><span>⚙</span>الإعدادات</button>
+				</nav>
+				<a class="back-link" href="../index.html">↩ العودة إلى اللوحة</a>
+			</aside>
+			<main class="main-content">
+				<section id="page-home" class="page-view">
+					<header class="page-header">
+						<p class="eyebrow">رحلة ممتدة عبر السنوات</p>
+						<h1>الرئيسية</h1>
+						<p class="subtitle">تابعي إنجازات السنة الحالية وأهدافها.</p>
+					</header>
+					<button class="secondary-button" id="undo-button" disabled>↶ التراجع عن آخر عملية</button>
+					<div class="section-heading">
+						<h2>أهداف السنة</h2>
+						<span class="year-badge" id="home-year">2027</span>
+					</div>
+					<div class="goal-grid">
+						<article class="goal-card progress-card">
+							<span class="goal-icon">۞</span>
+							<p>الأجزاء المتبقية من القرآن</p>
+							<button class="count-button" id="quran-count-button" type="button" aria-label="تسجيل حفظ جزء من القرآن"><strong id="home-quran-remaining">0</strong></button><small>اضغطي على العدد عند حفظ جزء</small>
+							<div class="progress-meta">
+								<span>المحفوظ: <b id="home-quran-done">0</b></span><span>الهدف: <b id="home-quran-target">0</b></span>
+							</div>
+						</article>
+						<article class="goal-card progress-card">
+							<span class="goal-icon">✧</span>
+							<p>الأحاديث المتبقية</p>
+							<button class="count-button" id="hadith-count-button" type="button" aria-label="تسجيل حفظ حديث"><strong id="home-hadith-remaining">0</strong></button><small>اضغطي على العدد عند حفظ حديث</small>
+							<div class="progress-meta">
+								<span>المحفوظ: <b id="home-hadith-done">0</b></span><span>الهدف: <b id="home-hadith-target">0</b></span>
+							</div>
+						</article>
+						<article class="goal-card progress-card">
+							<span class="goal-icon">✧</span>
+							<p>الأسماء الحسنى المتبقية</p>
+							<button class="count-button" id="names-count-button" type="button" aria-label="تسجيل حفظ اسم"><strong id="home-names-remaining">0</strong></button><small>اضغطي عند حفظ اسم</small>
+							<div class="progress-meta">
+								<span>المحفوظ: <b id="home-names-done">0</b></span><span>الهدف: <b id="home-names-target">0</b></span>
+							</div>
+						</article>
+						
+					</div>
+					<section class="panel notes-panel">
+						<div class="section-heading">
+							<div>
+								<h2>خطط وملاحظات السنة</h2>
+								<p class="muted">ملاحظات مستقلة لكل هدف، تُحفظ تلقائيًا لكل سنة.</p>
+							</div>
+							<span class="small-year" id="plan-year">2027</span>
+						</div>
+						<div class="notes-grid">
+							<label>القرآن
+							<div class="markdown-editor" id="quran-notes"></div>
+							</label> <label>الحديث
+							<div class="markdown-editor" id="hadith-notes"></div>
+							</label> <label>الأسماء الحسنى
+							<div class="markdown-editor" id="names-notes"></div>
+							</label>
+						</div>
+						<p class="save-status" id="save-status" aria-live="polite">تُحفظ التغييرات تلقائيًا.</p>
+					</section>
+                    <div class="goal-grid">
+                    <h2>الحد الادنى</h2>
+                    <article class="goal-card progress-card">
+							<span class="goal-icon">✦</span>
+							<p>العمرة</p>
+							<button class="count-button" id="umrah-count-button" type="button"><strong id="home-umrah">1</strong></button><small>اضغطي لتسجيل العمرة</small>
+							<div class="progress-meta">
+								<span>الحد الأدنى: <b>مرة واحدة سنويًا</b></span><span id="umrah-status"></span>
+							</div>
+						</article>
+						<article class="goal-card progress-card">
+							<span class="goal-icon">✦</span>
+							<p>زيارة الحرم كل شهر</p>
+							<button class="count-button" id="visit-count-button" type="button"><strong id="home-visit">1</strong></button><small>اضغطي لتسجيل زيارة الشهر الحالي</small>
+							<div class="progress-meta">
+								<span>الحد الأدنى: <b>زيارة كل شهر</b></span><span>الشهر الحالي: <b id="visit-month"></b></span><span id="visit-status"></span>
+							</div>
+						</article>
+                    </div>    
+				</section>
+				<section id="page-years" class="page-view" hidden>
+					<header class="page-header">
+						<p class="eyebrow">الخطة السنوية</p>
+						<h1>السنوات</h1>
+						<p class="subtitle">استخدمي زر الخيارات في كل صف لتعديل بيانات السنة.</p>
+					</header>
+					<div class="panel">
+						<div class="section-heading">
+							<h2>خطة 2027–2034</h2>
+							<span class="muted">8 سنوات</span>
+						</div>
+						<div class="table-wrap">
+							<table>
+								<thead>
+									<tr>
+										<th>السنة</th>
+										<th>العمر</th>
+										<th>أجزاء القرآن</th>
+										<th>عدد الأحاديث</th>
+										<th>الأسماء الحسنى</th>
+										<th>خيارات</th>
+									</tr>
+								</thead>
+								<tbody id="years-table-body"></tbody>
+							</table>
+						</div>
+					</div>
+				</section>
+				<section id="page-statistics" class="page-view" hidden>
+					<header class="page-header">
+						<p class="eyebrow">نظرة على الإنجاز</p>
+						<h1>الإحصائيات</h1>
+						<p class="subtitle">إجمالي ما تم حفظه وتسجيل إنجازه عبر السنوات.</p>
+					</header>
+					<div class="goal-grid">
+						<article class="goal-card">
+							<p>الأجزاء المحفوظة</p>
+							<strong id="stats-quran">0</strong>
+						</article>
+						<article class="goal-card">
+							<p>الأحاديث المحفوظة</p>
+							<strong id="stats-hadith">0</strong>
+						</article>
+						<article class="goal-card">
+							<p>الأسماء الحسنى المحفوظة</p>
+							<strong id="stats-names">0</strong>
+						</article>
+					</div>
+				</section>
+				<section id="page-settings" class="page-view" hidden>
+					<header class="page-header">
+						<p class="eyebrow">حماية بياناتك</p>
+						<h1>الإعدادات</h1>
+						<p class="subtitle">استيراد نسخة احتياطية أو تصدير بيانات اللوحة.</p>
+					</header>
+					<div class="panel backup-panel">
+						<div>
+							<h2>تصدير البيانات</h2>
+							<p class="muted">تنزيل جميع السنوات والأهداف والإنجازات وخطط القرآن في ملف JSON.</p>
+							<button class="primary-button" id="export-button">تصدير نسخة احتياطية</button>
+						</div>
+						<div class="divider"></div>
+						<div>
+							<h2>استيراد البيانات</h2>
+							<p class="muted">استعادة نسخة سابقة واستبدال البيانات الحالية.</p>
+							<input type="file" id="import-file" accept=".json,application/json" hidden><button class="secondary-button" id="import-button">اختيار ملف للاستيراد</button>
+						</div>
+					</div>
+				</section>
+			</main>
+		</div>
+		<dialog id="archive-dialog" class="edit-dialog">
+			<form id="archive-form">
+				<div class="section-heading">
+					<h2>أرشفة السنة <span id="archive-year-title"></span></h2>
+				</div>
+				<p>هل تم تحقيق الأهداف؟ اختاري الأهداف التي تحققت، أو اتركيها دون تحديد.</p>
+				<label class="archive-check"><input type="checkbox" name="achieved" value="quran"> القرآن</label><label class="archive-check"><input type="checkbox" name="achieved" value="hadith"> الحديث</label><label class="archive-check"><input type="checkbox" name="achieved" value="names"> الأسماء الحسنى</label>
+				<p class="muted">بعد الأرشفة لن تكون السنة قابلة للتعديل.</p>
+				<div class="dialog-actions">
+					<button type="button" class="secondary-button" id="cancel-archive">إلغاء</button><button type="submit" class="primary-button">أرشفة السنة</button>
+				</div>
+			</form>
+		</dialog>
+		<dialog id="edit-dialog" class="edit-dialog">
+			<form id="edit-form">
+				<div class="section-heading">
+					<h2>تعديل بيانات السنة <span id="edit-year-title"></span></h2>
+					<button type="button" class="icon-button" id="close-dialog" aria-label="إغلاق">×</button>
+				</div>
+				<input type="hidden" id="edit-year"><label>العمر<input id="edit-age" type="number" min="0" step="1"></label><label>هدف أجزاء القرآن<input id="edit-quran" type="number" min="0" step="1" required></label><label>هدف الأحاديث<input id="edit-hadith" type="number" min="0" step="1" required></label><label>هدف الأسماء الحسنى<input id="edit-names" type="number" min="0" max="99" step="1" required></label>
+				<div class="dialog-actions">
+					<button type="button" class="secondary-button" id="cancel-edit">إلغاء</button><button type="submit" class="primary-button">حفظ التعديلات</button>
+				</div>
+			</form>
+		</dialog>
+		<script src="./js/db.js">
+		</script>
+		<script type="module" src="./js/app.js">
+		</script>
+	</body>
+</html>
