@@ -1,8 +1,11 @@
 const $=s=>document.querySelector(s);let years=defaultYears();
+const noteEditors={};let loadingNotes=false,notesTimer;
 function currentYear(){return Math.max(2027,Math.min(2034,new Date().getFullYear()));}
 function getYear(y){return years.find(x=>x.year===y)||{year:y,age:"",quran:0,hadith:0,quranDone:0,hadithDone:0,names:0,namesDone:0,quranNotes:""};}
 function normalizeYear(x){const quran=Math.max(0,Number(x.quran)||0),hadith=Math.max(0,Number(x.hadith)||0);return{year:Number(x.year),age:x.age??"",quran,hadith,quranDone:Math.min(quran,Math.max(0,Number(x.quranDone)||0)),hadithDone:Math.min(hadith,Math.max(0,Number(x.hadithDone)||0)),names:Math.min(99,Math.max(0,Number(x.names)||0)),namesDone:Math.min(99,Math.max(0,Number(x.names)||0),Math.max(0,Number(x.namesDone)||0)),archived:!!x.archived,achieved:{quran:!!x.achieved?.quran,hadith:!!x.achieved?.hadith,names:!!x.achieved?.names},quranNotes:String(x.quranNotes||""),hadithNotes:String(x.hadithNotes||""),namesNotes:String(x.namesNotes||"")};}
-function renderHome(){const y=currentYear(),d=getYear(y);$("#home-year").textContent=$("#plan-year").textContent=y;$("#home-quran-remaining").textContent=Math.max(0,d.quran-d.quranDone).toLocaleString("ar");$("#home-quran-done").textContent=d.quranDone.toLocaleString("ar");$("#home-quran-target").textContent=d.quran.toLocaleString("ar");$("#home-hadith-remaining").textContent=Math.max(0,d.hadith-d.hadithDone).toLocaleString("ar");$("#home-hadith-done").textContent=d.hadithDone.toLocaleString("ar");$("#home-hadith-target").textContent=d.hadith.toLocaleString("ar");$("#quran-count-button").disabled=d.quranDone>=d.quran;$("#hadith-count-button").disabled=d.hadithDone>=d.hadith;$("#home-names-remaining").textContent=Math.max(0,d.names-d.namesDone);$("#home-names-done").textContent=d.namesDone;$("#home-names-target").textContent=d.names;$("#names-count-button").disabled=d.namesDone>=d.names;for(const field of ["quran","hadith","names"]){const el=$("#"+field+"-notes");el.value=d[field+"Notes"]||"";el.readOnly=!!d.archived;}$("#quran-count-button").disabled=!!d.archived||d.quranDone>=d.quran;$("#hadith-count-button").disabled=!!d.archived||d.hadithDone>=d.hadith;$("#names-count-button").disabled=!!d.archived||d.namesDone>=d.names;}
+function renderHome(){const y=currentYear(),d=getYear(y);$("#home-year").textContent=$("#plan-year").textContent=y;$("#home-quran-remaining").textContent=Math.max(0,d.quran-d.quranDone).toLocaleString("ar");$("#home-quran-done").textContent=d.quranDone.toLocaleString("ar");$("#home-quran-target").textContent=d.quran.toLocaleString("ar");$("#home-hadith-remaining").textContent=Math.max(0,d.hadith-d.hadithDone).toLocaleString("ar");$("#home-hadith-done").textContent=d.hadithDone.toLocaleString("ar");$("#home-hadith-target").textContent=d.hadith.toLocaleString("ar");$("#quran-count-button").disabled=d.quranDone>=d.quran;$("#hadith-count-button").disabled=d.hadithDone>=d.hadith;$("#home-names-remaining").textContent=Math.max(0,d.names-d.namesDone);$("#home-names-done").textContent=d.namesDone;$("#home-names-target").textContent=d.names;$("#names-count-button").disabled=d.namesDone>=d.names;loadingNotes=true;
+for(const field of ["quran","hadith","names"]){const editor=noteEditors[field];if(editor&&!editor.hasFocus()){const markdown=d[field+"Notes"]||"";if(editor.getMarkdown()!==markdown)editor.setMarkdown(markdown);}setEditorReadOnly(field,!!d.archived);}
+loadingNotes=false;$("#quran-count-button").disabled=!!d.archived||d.quranDone>=d.quran;$("#hadith-count-button").disabled=!!d.archived||d.hadithDone>=d.hadith;$("#names-count-button").disabled=!!d.archived||d.namesDone>=d.names;}
 function star(d,field){return d.archived&&d.achieved?.[field]?' <span class="achievement-star" title="تم تحقيق الهدف">★</span>':'';}
 function renderTable(){$("#years-table-body").innerHTML="";years.forEach(d=>{const tr=document.createElement("tr");tr.classList.toggle("archived-year",!!d.archived);tr.classList.toggle("current-year",d.year===new Date().getFullYear());tr.innerHTML='<td class="year-cell">'+d.year+'</td><td>'+ (d.age===""?"—":d.age) +'</td><td>'+d.quran+star(d,"quran")+'</td><td>'+d.hadith+star(d,"hadith")+'</td><td>'+d.names+star(d,"names")+'</td><td>'+(d.archived?'مؤرشفة':'<details class="row-menu"><summary class="row-action">⋯ خيارات</summary><button type="button" data-edit-year="'+d.year+'">تعديل</button><button type="button" data-archive-year="'+d.year+'">أرشفة السنة</button></details>')+'</td>';$("#years-table-body").append(tr);});}
 function renderStats(){$("#stats-names").textContent=years.reduce((s,x)=>s+Number(x.namesDone||0),0);$("#stats-quran").textContent=years.reduce((s,x)=>s+Number(x.quranDone||0),0).toLocaleString("ar");$("#stats-hadith").textContent=years.reduce((s,x)=>s+Number(x.hadithDone||0),0).toLocaleString("ar");}
@@ -17,19 +20,24 @@ $("#years-table-body").addEventListener("click",e=>{const b=e.target.closest("[d
 $("#edit-form").addEventListener("submit",async e=>{e.preventDefault();const year=Number($("#edit-year").value),quran=Math.max(0,Number($("#edit-quran").value)||0),hadith=Math.max(0,Number($("#edit-hadith").value)||0);remember(year);const d=getYear(year);if(d.archived)return;d.age=$("#edit-age").value===""?"":Math.max(0,Number($("#edit-age").value)||0);d.quran=quran;d.quranDone=Math.min(quran,d.quranDone);d.hadith=hadith;d.hadithDone=Math.min(hadith,d.hadithDone);d.names=Math.min(99,Math.max(0,Number($("#edit-names").value)||0));d.namesDone=Math.min(d.namesDone,d.names);await updateYear(d);$("#edit-dialog").close();});
 $("#close-dialog").addEventListener("click",()=>$("#edit-dialog").close());$("#cancel-edit").addEventListener("click",()=>$("#edit-dialog").close());
 $("#quran-count-button").addEventListener("click",()=>countProgress("quran"));$("#hadith-count-button").addEventListener("click",()=>countProgress("hadith"));
-let notesQueue=Promise.resolve();
-for(const field of ["quran","hadith","names"]){
-  $("#"+field+"-notes").addEventListener("input",()=>{
-    const y=currentYear(),d=getYear(y);if(d.archived)return;
-    d[field+"Notes"]=$("#"+field+"-notes").value;
-    years=years.map(x=>x.year===y?d:x);
-    $("#save-status").textContent="جارٍ الحفظ...";
-    const snapshot=structuredClone(d);
-    notesQueue=notesQueue.then(()=>putYear(snapshot)).then(()=>{
-      $("#save-status").textContent="تم حفظ الملاحظات.";
-    }).catch(()=>{$("#save-status").textContent="تعذر حفظ الملاحظات.";});
-  });
+function setEditorReadOnly(field,readOnly){
+ const host=$("#"+field+"-notes");host.classList.toggle("editor-readonly",readOnly);
+ host.querySelectorAll('[contenteditable="true"]').forEach(el=>el.setAttribute("contenteditable",readOnly?"false":"true"));
+ host.querySelectorAll(".toastui-editor-toolbar").forEach(el=>el.hidden=readOnly);
 }
+function saveEditorNotes(field){
+ if(loadingNotes)return;const y=currentYear(),d=getYear(y);if(d.archived)return;
+ d[field+"Notes"]=noteEditors[field].getMarkdown();years=years.map(x=>x.year===y?d:x);
+ $("#save-status").textContent="جارٍ الحفظ...";clearTimeout(notesTimer);
+ notesTimer=setTimeout(async()=>{try{await putYear(structuredClone(d));$("#save-status").textContent="تم حفظ الملاحظات بصيغة Markdown.";}catch{$("#save-status").textContent="تعذر حفظ الملاحظات.";}},450);
+}
+function initNoteEditors(){
+ const placeholders={quran:"خطة حفظ القرآن ومراجعته...",hadith:"خطة حفظ الأحاديث ومراجعتها...",names:"خطة حفظ الأسماء الحسنى ومراجعتها..."};
+ for(const [field,placeholder] of Object.entries(placeholders)){
+  noteEditors[field]=new toastui.Editor({el:$("#"+field+"-notes"),height:"auto",minHeight:"180px",initialValue:"",initialEditType:"wysiwyg",hideModeSwitch:true,language:"ar",usageStatistics:false,useCommandShortcut:true,placeholder,toolbarItems:[["heading","bold","italic","strike"],["hr","quote"],["ul","ol","task"],["link","table"],["code","codeblock"]],events:{change:()=>saveEditorNotes(field)}});
+ }
+}
+initNoteEditors();
 $("#export-button").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({app:"inheritance-dashboard",version:2,exportedAt:new Date().toISOString(),years},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="inheritance-backup.json";a.click();URL.revokeObjectURL(url);});
 $("#import-button").addEventListener("click",()=>$("#import-file").click());
 $("#import-file").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const raw=JSON.parse(await file.text()),list=Array.isArray(raw)?raw:raw.years;if(!Array.isArray(list))throw Error("لم أعثر على بيانات السنوات داخل الملف.");if(!confirm("سيؤدي الاستيراد إلى استبدال البيانات الحالية. هل تريدين المتابعة؟"))return;const base=defaultYears();years=base.map(b=>normalizeYear({...b,...(list.find(v=>Number(v.year)===b.year)||{})}));await replaceYears(years);render();alert("تم استيراد البيانات.");}catch(err){alert("تعذر استيراد الملف: "+err.message);}finally{e.target.value="";}});
