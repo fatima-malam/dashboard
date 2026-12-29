@@ -33,3 +33,11 @@
 .markdown-editor .milkdown .editor pre{direction:ltr;text-align:left;background:#202a32;padding:10px;border-radius:7px;overflow:auto}
 .markdown-editor.editor-readonly{opacity:.68}
 .markdown-editor .milkdown .editor:focus{outline:none}
+
+/* Minimum goals, placed after the yearly notes */
+.minimum-goals{margin-top:28px}
+.minimum-goals .section-heading{margin-bottom:14px}
+.minimum-goals .goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.minimum-goals .progress-meta{flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 16px}
+.minimum-goals .progress-meta span:last-child{color:var(--accent)}
+@media(max-width:760px){.minimum-goals .goal-grid{grid-template-columns:1fr}}
