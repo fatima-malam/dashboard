@@ -19,3 +19,17 @@
 .markdown-editor .toastui-editor-ww-container .toastui-editor-contents{padding:14px}
 .markdown-editor.editor-readonly .toastui-editor-defaultUI{opacity:.72}
 .markdown-editor .toastui-editor-mode-switch{display:none}
+
+
+/* Minimal live Markdown editor (Milkdown) */
+.markdown-editor{min-height:180px;background:#171e25;border:1px solid var(--border);border-radius:9px;padding:12px;direction:rtl;text-align:right;overflow-wrap:anywhere}
+.markdown-editor .milkdown{background:transparent;color:var(--text);font-family:Tahoma,Arial,sans-serif}
+.markdown-editor .milkdown .editor{min-height:155px;outline:none;padding:0;direction:rtl;text-align:right;color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+.markdown-editor .milkdown .editor p{margin:0 0 .65em;color:var(--text)}
+.markdown-editor .milkdown .editor h1,.markdown-editor .milkdown .editor h2,.markdown-editor .milkdown .editor h3{color:var(--accent);margin:.6em 0;font-weight:700}
+.markdown-editor .milkdown .editor ul,.markdown-editor .milkdown .editor ol{padding-right:1.5em;padding-left:0}
+.markdown-editor .milkdown .editor blockquote{border-right:3px solid var(--accent);border-left:0;padding:0 12px 0 0;color:var(--muted)}
+.markdown-editor .milkdown .editor code{background:#29343d;padding:2px 5px;border-radius:4px}
+.markdown-editor .milkdown .editor pre{direction:ltr;text-align:left;background:#202a32;padding:10px;border-radius:7px;overflow:auto}
+.markdown-editor.editor-readonly{opacity:.68}
+.markdown-editor .milkdown .editor:focus{outline:none}
